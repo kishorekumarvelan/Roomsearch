@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sona College - Kuula Viewer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #001f3f, #000814);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Floating particle animation */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      animation: floatUp 12s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    header {
+      padding: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #ffcc00;
+      text-shadow: 0px 0px 12px rgba(255, 204, 0, 0.8);
+    }
+
+    header h2 {
+      margin: 10px 0 0;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #f0f0f0;
+    }
+
+    main {
+      padding: 30px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .input-section {
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 220px;
+      margin-right: 10px;
+      background: #111;
+      color: #fff;
+      box-shadow: inset 0px 0px 8px rgba(255, 255, 255, 0.2);
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffcc00;
+      color: #001f3f;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #ffc107;
+      transform: scale(1.08);
+      box-shadow: 0px 0px 15px rgba(255, 204, 0, 0.8);
+    }
+
+    #kuulaContainer {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    iframe {
+      border-radius: 12px;
+      box-shadow: 0px 8px 18px rgba(0,0,0,0.6);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating particles -->
+  <div class="particle" style="width:10px;height:10px;left:10%;animation-delay:0s;"></div>
+  <div class="particle" style="width:15px;height:15px;left:30%;animation-delay:2s;"></div>
+  <div class="particle" style="width:8px;height:8px;left:50%;animation-delay:4s;"></div>
+  <div class="particle" style="width:12px;height:12px;left:70%;animation-delay:6s;"></div>
+  <div class="particle" style="width:20px;height:20px;left:85%;animation-delay:8s;"></div>
+
+  <header>
+    <h1> Sona College of Technology</h1>
+    <h2>Department of Computer Science Room Searching</h2>
+  </header>
+
+  <main>
+    <div class="input-section">
+      <input type="number" id="linkNumber" placeholder="Enter Room No">
+      <button onclick="openKuulaLink()">Open Link</button>
+    </div>
+    <div id="kuulaContainer"></div>
+  </main>
+
+  <script>
+    var urls = {
+      311: "https://kuula.co/share/collection/7cvH2?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=11",
+      312: "https://kuula.co/share/collection/7cvHr?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=1",
+      313: "https://kuula.co/share/collection/7cvMh?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=1",
+      314: "https://kuula.co/share/collection/7cvMl?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=1",
+      411:"https://kuula.co/share/collection/7cvM6?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      412:"https://kuula.co/share/collection/7cvMs?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      302:"https://kuula.co/share/collection/7cv8B?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=1",
+      429:"https://kuula.co/share/collection/7cvgV?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      428:"https://kuula.co/share/collection/7cvgR?logo=0&info=1&fs=1&vr=1&sd=1&thumbs=1",
+      427:"https://kuula.co/share/collection/7cvgy?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      321:"https://kuula.co/share/collection/7cvxk?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      322:"https://kuula.co/share/collection/7cvxW?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      323:"https://kuula.co/share/collection/7cvC5?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      324:"https://kuula.co/share/collection/7cvC0?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      422:"https://kuula.co/share/collection/7cvxG?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      337:"https://kuula.co/share/collection/7cvxS?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      336:"https://kuula.co/share/collection/7cvCl?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      331:"https://kuula.co/share/collection/7cvCF?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      332:"https://kuula.co/share/collection/7cvV5?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      333:"https://kuula.co/share/collection/7cvVq?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      334:"https://kuula.co/share/collection/7cvVK?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      335:"https://kuula.co/share/collection/7cvVM?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1",
+      421:"https://kuula.co/share/collection/7cvw7?logo=-1&info=0&fs=1&vr=1&sd=1&gyro=0&initload=0&thumbs=1"
+    };
+
+    function openKuulaLink() {
+      var linkNumber = parseInt(document.getElementById('linkNumber').value);
+      var kuulaLink = urls[linkNumber];
+      if (kuulaLink) {
+        var iframe = document.createElement('iframe');
+        iframe.width = "90%";
+        iframe.height = "600px";
+        iframe.src = kuulaLink;
+        iframe.frameBorder = "0";
+        iframe.allowFullscreen = true;
+
+        document.getElementById('kuulaContainer').innerHTML = "";
+        document.getElementById('kuulaContainer').appendChild(iframe);
+      } else {
+        alert("No URL found for the entered number.");
+      }
+    }
+  </script>
+</body>
+</html>
